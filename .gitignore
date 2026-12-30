@@ -1,6 +1,9 @@
-# Local audits and generated evaluation output
+# Local audits, tests and evaluation materials
 .paper-tiger/
-/evals/results/
+/tests/
+/evals/
+/.github/workflows/tests.yml
+/examples/judgements.json
 /examples/report.html
 
 # Python environments, caches and test output

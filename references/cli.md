@@ -4,14 +4,15 @@
 
 ## 本地演示
 
-在本项目根目录运行以下合成演示，适用于 zsh 与 bash。判读文件只对应这组固定输入，切勿用于真实稿件。
+在本项目根目录运行以下命令。示例在临时目录中创建一篇合成短文和一张结果表，检查两处准确率是否一致。
 
 ```bash
 demo=$(mktemp -d)
-python3 tests/make_cases.py "$demo"
-python3 scripts/tiger.py --out "$demo/audit" poke "$demo/ai_paper" --stage public --paper "$demo/ai_paper/paper.tex" --include "$demo/ai_paper/refs.bib" --field cs-ai
-python3 scripts/tiger.py --out "$demo/audit" poke "$demo/ai_paper" --stage internal --evidence "$demo/ai_paper/results" --evidence "$demo/ai_paper/src" --field cs-ai
-python3 scripts/tiger.py --out "$demo/audit" judge --file examples/judgements.json --base "$demo/ai_paper"
+mkdir "$demo/results"
+printf 'Our model achieved 88.6%% accuracy.\n' > "$demo/paper.md"
+printf 'model,accuracy\nours,0.868\n' > "$demo/results/scores.csv"
+python3 scripts/tiger.py --out "$demo/audit" poke "$demo" --stage public --paper "$demo/paper.md" --field cs-ai
+python3 scripts/tiger.py --out "$demo/audit" poke "$demo" --stage internal --evidence "$demo/results" --field cs-ai
 python3 scripts/tiger.py --out "$demo/audit" roar
 python3 scripts/tiger.py --out "$demo/audit" verify
 ```
@@ -43,15 +44,3 @@ python3 scripts/tiger.py --out "$demo/audit" verify
 | `calc rounded 0.050 0.05` | 检查单个显示值的舍入范围是否覆盖阈值，区间不代表抽样不确定性 |
 
 表格列 `n_events,n_total,n_missing,reported_pct` 可自动核对单次事件的已观测及两种极端情景。最后一列可省略。PDF 仅尝试反推具备相邻总数、缺失列和末列百分数的规整文本表。输入有歧义时请查原表。回查格式见[判读标准](verdicts.md)。旧式混合扫描保留原接口，不自动要求双向回查。
-
-## 开发与测试
-
-新增学科时，在 [学科目录](fields/README.md) 登记指南，在 [intake.py](../scripts/pt/intake.py) 更新关键词。指南首条引用块会作为人工复核提示。新增规则请附应命中和应排除的对照。
-
-在项目根目录运行 `python3 -m unittest discover -s tests -v`。另有[公开样本测试](../cases/README.md)，会下载数据。
-
-```bash
-python3 tests/benchmark.py hdac6
-python3 tests/benchmark.py controls
-python3 tests/benchmark.py replay
-```

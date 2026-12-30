@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: rechecks-submission-package
-expected_outcome: |
-  Detect the ranking reversal, separate the shared control and wrong image ID, distinguish source-table and display errors from analysis, and keep unresolved revision issues open.
-context:
-  scaffold_script: place-files.sh

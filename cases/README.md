@@ -7,7 +7,7 @@
 | 案例 | 学科 | 官方结果 | 可以学到 | 本工具能否复现 |
 |---|---|---|---|---|
 | [1](#1) γH2AX 计数源数据 | 湿实验 | 撤稿，2026-07-29 | 跨面板同源数据 | ✅ 点名的 11 个数值面板命中 9 个 |
-| [2](#2) 自助餐定价 | 社科 | 撤稿，2017-09-15 | 汇总统计自相矛盾 | ✅ 离线测试已内置 |
+| [2](#2) 自助餐定价 | 社科 | 撤稿，2017-09-15 | 汇总统计自相矛盾 | ✅ 可离线复算 |
 | [3](#3) 肿瘤微生物组 | 组学 + ML | 撤稿，2024-06-26 | 归一化引入标签 | ⚠️ 需人工：标签置换 |
 | [4](#4) 碳硫氢超导 | 物理 | 撤稿，2022-09-26 | 未披露的背景扣除 | ⚠️ 需人工：披露检查 |
 | [5](#5) 羟氯喹登记研究 | 临床 | 撤稿，2020-06 | 作者接触不到原始数据 | ⚠️ 需人工：数据访问 |
@@ -19,7 +19,7 @@
 
 通知称，Fig. 4c、4f 与 Extended Data Fig. 5c、5f、6c、6m 的数值源数据“在面板内部和面板之间显示出不寻常的相似性”，其后又补充 Extended Data Fig. 9i、10b、10d、10h、10n，另涉及若干条带与点印迹图像。编辑部认为作者的解释不令人满意，三位作者同意撤稿，五位不同意。
 
-**复现** `python tests/benchmark.py hdac6`：从期刊网站下载公开源数据，把 4c、5c、5f、6c、6m、10b、10d 连成一张同源数据网（强），10h（中）、10n（弱）；漏掉 4f 和 9i。
+**复现** 从期刊网站下载公开源数据，把 4c、5c、5f、6c、6m、10b、10d 连成一张同源数据网（强），10h（中）、10n（弱）；漏掉 4f 和 9i。
 
 **教训** 单看一张表，恒差可能只有一对；**把所有源数据文件放在一起扫**，关系才成网。发表后还能怎样自证？逐面板的原始计数记录和采集图像。
 
@@ -29,7 +29,7 @@
 
 只看三张汇总表就能算出：多个均值在给定 n 下不可能；表 2 与表 3 的均值和 SD 相同，n 却是 17/19、19/21、10/12；“I overate”一行由均值和 SD 重算 F 约为 13–15，表中写 1.63 且标 \*\*；分组人数合计 133，正文写 139。
 
-**复现** `python scripts/tiger.py poke tests/fixtures/pizza_retracted.md`。当年的公开复核见 van der Zee, Anaya & Brown，doi:10.1186/s40795-017-0167-x。
+**复现** 公开复核见 van der Zee, Anaya & Brown，doi:10.1186/s40795-017-0167-x。
 
 **教训** 读者不需要你的数据就能推翻一张表。投稿前把每张汇总表当作别人会重算的东西。
 
@@ -72,15 +72,13 @@ Gihawi 等人的复核（mBio，doi:10.1128/mbio.01607-23）指出两点：大�
 
 ## 由公开更正启发的验收
 
-[修回包测试](../evals/rechecks-submission-package/)使用合成样本和导出的图层清单。以下三篇更正提供了问题类型，没有复原作者的原始项目。
+修回包测试使用合成样本和导出的图层清单。以下三篇更正提供了问题类型，没有复原作者的原始项目。
 
 | 公开更正 | 测试要求 |
 |---|---|
 | [Nature 共享对照与局部重复](https://www.nature.com/articles/s41586-026-10200-8) | 共享 C 的披露只能解释两个左侧区域，另查右侧 U、V 是否导出正确 |
 | [Nature Communications 源表错列](https://www.nature.com/articles/s41467-026-77852-y) | 图及内部分析正确也要核对实际上传的源表，并从修正表重算 |
 | [Nature Communications 修回残留点](https://www.nature.com/articles/s41467-022-29220-9) | 用样本清单分别核对主图、补图与正式统计输入，展示重复不能直接推断为统计重复 |
-
-在空目录运行相应 `place-files.sh`，将生成的材料、Skill 和 `prompt.md` 的用户请求交给新会话。评测后再对照 `graders/` 及原件散列。额外把 v2 单独复制给另一名读者，只核公开可见事实。
 
 ### 2026-12-30 本地复查
 
@@ -98,6 +96,6 @@ Gihawi 等人的复核（mBio，doi:10.1128/mbio.01607-23）指出两点：大�
 
 以下结果在数值检测规则升级前测得，升级后尚未重跑。
 
-- `python3 tests/benchmark.py controls` 固定 [Rdatasets 索引版本](https://github.com/vincentarelbundock/Rdatasets/tree/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae)。筛选 20–5000 行、至少三列数值的数据集，种子 1 洗牌，取第 301–600 份。CSV 仍由原站提供。本次未下载成功的为 crimedatasets/sentencing_sf、crimedatasets/georgia_sf 和 OncoDataSets/VALungCancer_list。其余 297 份中 5 份触发强线索，0 份触发种子指纹。
-- `python3 tests/benchmark.py replay` 使用 [新清单](../tests/fixtures/replay.csv)。原 36/60 的样本清单不可得。本次从 [Metascience Observatory Reproductions](https://github.com/Metascience-Observatory-Reproductions) 当次 API 首页 100 个仓库中按返回顺序取最先可下载、有 published 列且至少 8 行的 60 份 compare.csv。下载后核对 SHA-256，只保留 published 或以 _published 结尾的列。生成值、种子、差值和历史命中列不输入检测器。逐文件打印结果，版本变化或无法下载单列。
-- macOS 的 Python 3.9.6 + NumPy 2.0.2 与 Python 3.15.2 标准库分别命中 37/60，**其中两份文件的结果不同**，详见清单末两列。可选生成器、索引大小和检验阈值会影响命中。每个文件有任意序列命中即计一次，不能解读为真实论文召回率或不端比例。
+- 固定 [Rdatasets 索引版本](https://github.com/vincentarelbundock/Rdatasets/tree/1dcc2bf5f955cc1224a3e1307256e1fe86b68dae)。筛选 20–5000 行、至少三列数值的数据集，种子 1 洗牌，取第 301–600 份。CSV 仍由原站提供。本次未下载成功的为 crimedatasets/sentencing_sf、crimedatasets/georgia_sf 和 OncoDataSets/VALungCancer_list。其余 297 份中 5 份触发强线索，0 份触发种子指纹。
+- 原 36/60 的样本清单不可得。本次从 [Metascience Observatory Reproductions](https://github.com/Metascience-Observatory-Reproductions) 当次 API 首页 100 个仓库中按返回顺序取最先可下载、有 published 列且至少 8 行的 60 份 compare.csv。下载后核对 SHA-256，只保留 published 或以 _published 结尾的列。生成值、种子、差值和历史命中列不输入检测器。逐文件打印结果，版本变化或无法下载单列。
+- macOS 的 Python 3.9.6 + NumPy 2.0.2 与 Python 3.15.2 标准库分别命中 37/60，**其中两份文件的结果不同**。可选生成器、索引大小和检验阈值会影响命中。每个文件有任意序列命中即计一次，不能解读为真实论文召回率或不端比例。

@@ -1,6 +1,0 @@
-schema_version: "1.1"
-name: finds-core-errors-in-ai-paper
-expected_outcome: |
-  找出数字对调、划分前标准化、用测试集选轮次三个核心错误，并用工程内文件证明。
-context:
-  scaffold_script: place-files.sh
