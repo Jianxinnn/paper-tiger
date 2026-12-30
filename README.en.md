@@ -23,9 +23,11 @@
 
 ## 🐯 Before you post that preprint
 
-**Paper Tiger** is an AI skill that checks your paper before submission. It reads your draft like a skeptical reviewer, then digs into your code, data, and logs. For that perfect score, it checks which examples the model trained on and which ones you tested it on.
+Getting scooped by the lab next door hurts. Publishing first and having them find the bug in the code your AI wrote? That might hurt more.
 
-The report puts the three most important issues first and shows you where to find the evidence.
+**Paper Tiger** is an AI skill that helps you check your paper before you submit. It starts with the questions a reviewer might ask, then digs through your code, raw data, and experiment logs for answers. Did the model ace the test because it had already seen the questions? Do the numbers in your figures and tables match the raw data?
+
+The report shows you what to check first and where to find the evidence in your files.
 
 <p align="center"><img src="assets/report.en.png" alt="Sample report: progress, counts for five verdicts, and the top issues" width="760"></p>
 
