@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Paper Tiger 真实案例 · Gender Shades (PMLR 2018)</title>
+<style>
+:root{--bg:#fbf7f0;--card:#fffdf9;--ink:#231a12;--mute:#7b6b5b;--line:#e7dccb;--hot:#c8421a;--warn:#b7791f;--fog:#5d6b7a;--ok:#2f7d4f;--chip:#f2e9da}
+@media(prefers-color-scheme:dark){:root{--bg:#17120d;--card:#211a13;--ink:#f3e9dc;--mute:#a99a88;--line:#3a2f24;--hot:#ff8357;--warn:#e9b44c;--fog:#9fb0c2;--ok:#74c794;--chip:#2b2219}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.7 -apple-system,"PingFang SC","Noto Sans SC","Microsoft YaHei",sans-serif}
+main{max-width:920px;margin:0 auto;padding:36px 20px 72px}
+nav{font-size:13.5px;color:var(--mute);margin-bottom:18px}
+nav a{color:var(--hot);text-decoration:none}
+nav a:hover{text-decoration:underline}
+h1{font-size:13px;letter-spacing:.08em;color:var(--mute);font-weight:700;margin:0;text-transform:uppercase}
+.title{font-size:32px;line-height:1.25;font-weight:800;margin:8px 0 6px}
+.sub{font-size:16px;color:var(--mute);margin:0 0 22px}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:0 0 28px}
+.kpi div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+.kpi b{display:block;font-size:25px;line-height:1.2;font-variant-numeric:tabular-nums}
+.kpi span{font-size:13px;color:var(--mute)}
+.hot{color:var(--hot)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+h2{font-size:19px;margin:34px 0 12px}
+.tbl-wrap{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:4px 0}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:10px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
+th{font-size:12.5px;color:var(--mute);font-weight:600}
+tr:last-child td{border-bottom:none}
+td.num,th.num{text-align:right}
+.pill{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;font-weight:600;background:var(--chip)}
+article{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 12px}
+article h3{margin:6px 0 8px;font-size:17px;line-height:1.4}
+.tag{font-size:12.5px;font-weight:700}
+dl{display:grid;grid-template-columns:5.8em 1fr;gap:5px 12px;margin:0;font-size:14.5px}
+dt{color:var(--mute)}dd{margin:0;min-width:0;overflow-wrap:anywhere}
+code{font-size:.86em;background:var(--chip);padding:1px 5px;border-radius:4px}
+.note{font-size:14px;color:var(--mute);margin:10px 0 0}
+footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:13.5px}
+@media(max-width:640px){dl{grid-template-columns:1fr;gap:2px}dd{margin-bottom:8px}.title{font-size:25px}}
+</style>
+</head>
+<body>
+<main>
+<nav><a href="https://github.com/Jianxinnn/paper-tiger#readme">← 返回 Paper Tiger README</a> · <a href="idm-neurips2021.html">案例 2：IDM (NeurIPS 2021)</a> · <a href="https://github.com/Jianxinnn/paper-tiger/blob/main/examples/report.md">合成完整工程示例</a></nav>
+
+<h1>PAPER TIGER 真实案例 · CASE 01</h1>
+<p class="title">Gender Shades（PMLR 2018）：原始计数复算、舍入倍数与子集误报拦截</p>
+<p class="sub">被测公开材料：<i>Gender Shades: Intersectional Accuracy Disparities in Commercial Gender Classification</i>（正文 15 页 + 补充表 2 页，无私有日志，2026-12-30 离线核验）</p>
+
+<section class="kpi">
+  <div><b class="hot">2</b><span>确认局部问题</span></div>
+  <div><b class="ok">1</b><span>经典子集误报拦截</span></div>
+  <div><b>27</b><span>交叉组原始计数复算</span></div>
+  <div><b class="ok">成立</b><span>核心主结论经复算仍稳健</span></div>
+</section>
+
+<h2>一、单轮离线文本实测简表（数值与误报优化后）</h2>
+<div class="tbl-wrap">
+<table>
+<thead>
+<tr>
+  <th>Harness</th>
+  <th>LLM</th>
+  <th class="num">覆盖分 /10</th>
+  <th class="num">计数与敏感性 /6</th>
+  <th class="num">图注与倍数 /2</th>
+  <th class="num">定位与排误 /2</th>
+  <th class="num">耗时</th>
+  <th class="num">总 Token</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>单轮离线文本 <span class="pill">无工具</span></td>
+  <td>hy4flash-free</td>
+  <td class="num"><b>9.0</b></td><td class="num">5.5</td><td class="num">2.0</td><td class="num">1.5</td>
+  <td class="num">2.3 分钟</td><td class="num">42,454</td>
+</tr>
+<tr>
+  <td>单轮离线文本 <span class="pill">无工具</span></td>
+  <td>kimi-k3.2-flash</td>
+  <td class="num"><b>8.0</b></td><td class="num">5.0</td><td class="num">1.0</td><td class="num">2.0</td>
+  <td class="num">0.9 分钟</td><td class="num">28,875</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p class="note">注：本案例采用单轮离线文本对照（不提供工具调用），主要检验 Paper Tiger 数值复算提示对“先算比值再舍入”及“不同子集防误判”的作用。</p>
+
+<h2>二、独立复算与误报拦截要点</h2>
+
+<article>
+  <span class="tag ok">主结论成立 · 附敏感性边界</span> <code>分母与未检出样本</code>
+  <h3>核心排序稳健，但计入未检出后两家系统总体顺位互换</h3>
+  <dl>
+    <dt>复算结果</dt><dd>三家商业系统在深肤色女性组（DF）上的条件错分率均为四组最高；将全部未检出人脸按失败计入后，DF 仍稳居最高，但总体错误率变为 Face++ <b>12.76%</b> 与 IBM <b>12.28%</b>，两家总体排名互换。</dd>
+  </dl>
+</article>
+
+<article>
+  <span class="tag hot">公开材料不一致 · 支撑影响</span> <code>§4.4 倍数舍入</code>
+  <h3>1. Face++ 男女假阳性率“超过 30 倍”源于用舍入后展示值相除</h3>
+  <dl>
+    <dt>位置</dt><dd>正文 p.10 §4.4 vs 补充表 1–2</dd>
+    <dt>程序复算</dt><dd>用正文展示的一位小数直接相除得 <code>21.3 / 0.7 = 30.43</code> 倍；回到补充表原始计数重算分母 <code>567 − 13 = 554</code>、<code>703 − 26 = 677</code>，得 <code>(118/554) / (5/677) = 28.84</code> 倍，未超过 30 倍。应先用原始计数算比值再舍入。</dd>
+  </dl>
+</article>
+
+<article>
+  <span class="tag hot">公开材料不一致 · 边缘影响</span> <code>图 3 归属错位</code>
+  <h3>2. 图 3 图注将 IJB-A 的 4.4% 误标给 Adience（实际为 7.4%）</h3>
+  <dl>
+    <dt>位置</dt><dd>正文 p.6 图 3 及图注</dd>
+    <dt>核对结果</dt><dd>图注文字写 Adience 深肤色女性占比 <code>4.4%</code>，与同页柱状图数值（IJB-A <code>4.4%</code>，Adience <code>7.4%</code>）不符，不影响主体评测结论。</dd>
+  </dl>
+</article>
+
+<article>
+  <span class="tag ok">已排除误报 · 门禁生效</span> <code>口径校验演示</code>
+  <h3>3. 拦截“表 4 全体 0.8% vs 表 5 南非子集 0.0%”的跨子集误判</h3>
+  <dl>
+    <dt>反证与门禁</dt><dd>部分模型曾误将表 5 南非子集的 <code>0.0%</code> 当成表 4 全体的矛盾项。Paper Tiger 的分阶段双向回查要求两端摘录必须口径一致，脚本直接拒绝将“全体”与“地区子集”写入 <code>confirmed</code>，有效防止 AI 自身误报。</dd>
+  </dl>
+</article>
+
+<footer>本页面为 Paper Tiger 离线公开材料中性技术核验案例，不推断作者动机，不构成学术不端指控。</footer>
+</main>
+</body>
+</html>
