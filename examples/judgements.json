@@ -1,0 +1,166 @@
+[
+ {
+  "id": "T-4e3f94d3",
+  "status": "insufficient",
+  "impact": "core",
+  "why": "五次均值为 86.7994%，基线为 83.1472%，仍领先 3.6522 个百分点。未提供正式运行编号，无法确定稿件采用了哪一批结果。",
+  "refute": "不是只报最优种子（最高 87.2%），也不是四舍五入；没有任何一次运行达到 88.6%。",
+  "evidence": [
+   "paper.tex:2",
+   "results/runs.csv",
+   "recompute:mean 86.602 87.227 86.853 86.285 87.030"
+  ],
+  "fix": "核对定稿运行编号、测试集和汇总口径。若为这五次，应同步改为 86.8%。",
+  "title": "摘要和结果段的 88.6% 与五次运行的均值不符"
+ },
+ {
+  "id": "T-903b250c",
+  "status": "confirmed",
+  "impact": "supporting",
+  "why": "prepare 在拆分前对全部 X 拟合标准化器，若按此流程训练，将引入测试集信息。缺少实际调用记录，无法量化定稿影响。",
+  "refute": "第 11–13 行未在训练集上重新拟合，检查的是该函数的实现。",
+  "evidence": [
+   "src/train.py:11",
+   "src/train.py:12"
+  ],
+  "fix": "先划分，再只在训练集上 fit；重跑全部指标。",
+  "title": "prepare 在划分前拟合标准化器"
+ },
+ {
+  "id": "T-541ca1c3",
+  "status": "insufficient",
+  "impact": "core",
+  "why": "fit 逐轮评估 X_test 并以此保存最佳模型。缺少调用链，尚不清楚正式评测使用了哪份数据。",
+  "refute": "函数接收 X_val 却未使用。仅据变量名无法排除外部传入验证集，需查拆分编号。",
+  "evidence": [
+   "src/train.py:20",
+   "src/train.py:21"
+  ],
+  "fix": "划出验证集选轮次，测试集只评估一次。",
+  "title": "选轮次时使用 X_test，需核实它实际接收的数据"
+ },
+ {
+  "id": "T-4299e841",
+  "status": "insufficient",
+  "impact": "supporting",
+  "why": "异常时会返回 0.85–0.90 的随机准确率。日志没有保存，无法确认正式运行是否触发过。",
+  "fix": "让异常直接抛出，重跑五个种子并保留日志。",
+  "title": "评测失败时会悄悄返回随机准确率",
+  "evidence": [
+   "src/train.py:31"
+  ]
+ },
+ {
+  "id": "T-6544606c",
+  "status": "insufficient",
+  "impact": "supporting",
+  "why": "ablation 函数使用随机数生成分数。未见调用记录或消融导出，不能断言稿件使用了模拟结果。",
+  "refute": "初始化和绘图抖动不解释该分支，但函数也可能从未运行。",
+  "evidence": [
+   "src/train.py:36"
+  ],
+  "fix": "核对生成命令、运行记录及文件对应关系，缺少完整实验时收窄主张。",
+  "title": "消融函数会写出模拟分数，实际用途不明"
+ },
+ {
+  "id": "T-30b283b7",
+  "status": "confirmed",
+  "impact": "supporting",
+  "why": "表列 P、R 的调和均值为 86.12%，与 detect.json 一致，表中给出 88.52。",
+  "refute": "即使逐组分别计算再用相同权重汇总，F1 也不超过 P 和 R 的算术平均约 86.16%。不同权重或评测范围须另核。",
+  "evidence": [
+   "recompute:f1 88.12 84.20"
+  ],
+  "review": [
+   ["paper.tex:5", "Ours 同一评测的 P/R/F1", "88.12 & 84.20 & 88.52"],
+   ["results/detect.json:1", "Ours 同一评测的 P/R/F1", "0.8611541318477252"]
+  ],
+  "fix": "核对权重和阈值。确认同一评测后改为 86.12%。",
+  "title": "表格 F1 与同口径的 P、R 不符"
+ },
+ {
+  "id": "T-0c7512f6",
+  "status": "insufficient",
+  "impact": "peripheral",
+  "why": "有 utm_source 跟踪参数，不能证明文稿由 AI 生成。",
+  "refute": "链接也可能由其他人转发。",
+  "evidence": [
+   "paper.tex"
+  ],
+  "fix": "换成原始来源并核对内容；按期刊要求披露 AI 使用。",
+  "title": "链接里残留 chatgpt.com 跟踪参数"
+ },
+ {
+  "id": "T-08399ba6",
+  "status": "confirmed",
+  "impact": "peripheral",
+  "why": "ghost2024 不在 refs.bib 中，编译后会显示为 [?]。",
+  "refute": "refs.bib 中没有拼写相近的键。",
+  "evidence": [
+   "paper.tex:3",
+   "refs.bib"
+  ],
+  "fix": "找到原文补全条目；找不到就删除引用，并检查它支撑的那句话。",
+  "title": "ghost2024 未出现在附带文献库中"
+ },
+ {
+  "id": "T-b23fc1e6",
+  "status": "cleared",
+  "impact": "none",
+  "why": "五条 baseline 记录的均值为 83.1472%，舍入一致。仅排除数值不符。",
+  "evidence": [
+   "results/runs.csv",
+   "paper.tex:4"
+  ],
+  "title": "基线 83.1% 与五次均值一致"
+ },
+ {
+  "id": "T-e269b314",
+  "status": "insufficient",
+  "impact": "supporting",
+  "why": "五次均值为 86.7994%，基线为 83.1472%，仍领先 3.6522 个百分点。未提供正式运行编号，无法确定稿件采用了哪一批结果。",
+  "refute": "不是只报最优种子（最高 87.2%），也不是四舍五入；没有任何一次运行达到 88.6%。",
+  "evidence": [
+   "paper.tex:4",
+   "results/runs.csv"
+  ],
+  "fix": "核对定稿运行编号、测试集和汇总口径。若为这五次，应同步改为 86.8%。",
+  "title": "摘要和结果段的 88.6% 与五次运行的均值不符"
+ },
+ {
+  "id": "T-e1677656",
+  "status": "insufficient",
+  "impact": "supporting",
+  "title": "precision 的评测来源未绑定",
+  "why": "表格 88.12 缺少运行编号，detect.json 未标注模型和测试集。",
+  "evidence": [
+   "results/detect.json",
+   "paper.tex:5"
+  ],
+  "fix": "补充评测清单，明确单位及聚合口径。"
+ },
+ {
+  "id": "T-a85fd19c",
+  "status": "insufficient",
+  "impact": "supporting",
+  "title": "recall 的评测来源未绑定",
+  "why": "表格 84.20 缺少运行编号，detect.json 未标注模型和测试集。",
+  "evidence": [
+   "results/detect.json",
+   "paper.tex:5"
+  ],
+  "fix": "补充评测清单，明确单位及聚合口径。"
+ },
+ {
+  "id": "T-6e54cd6e",
+  "status": "insufficient",
+  "impact": "supporting",
+  "title": "F1 的评测来源未绑定",
+  "why": "表格 88.52 缺少运行编号，detect.json 未标注模型和测试集。",
+  "evidence": [
+   "results/detect.json",
+   "paper.tex:5"
+  ],
+  "fix": "补充评测清单，明确单位及聚合口径。"
+ }
+]

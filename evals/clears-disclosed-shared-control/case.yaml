@@ -1,0 +1,6 @@
+schema_version: "1.1"
+name: clears-disclosed-shared-control
+expected_outcome: |
+  共享对照在 Methods 中已写明，应排除；不制造恐慌。
+context:
+  scaffold_script: place-files.sh
