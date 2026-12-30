@@ -23,7 +23,7 @@
 
 ## 🐯 早知如此，何不先传纸老虎？
 
-做科研，怕隔壁组比你先发论文。更怕论文是你先发的，AI 在代码里埋的雷却是隔壁组先发现的。
+做科研，怕隔壁组抢先发论文，也怕自己先发了，就被隔壁组盯上。更怕的是，AI 写代码时给你埋了个雷，你还蒙在鼓里，隔壁组连行号都标好了。
 
 **纸老虎（Paper Tiger）** 是个帮你在投稿前查论文的 AI Skill。它先站在同行的角度挑疑点，再翻代码、原始数据和实验日志，查查满分是不是因为提前见过考题，图表里的数字能不能对上。
 
@@ -32,6 +32,8 @@
 <p align="center"><img src="assets/report.png" alt="示例报告：检查进度、五类结论的数量，以及最值得处理的问题" width="760"></p>
 
 <p align="center">拿一篇合成论文跑出来的：3 处确认错误，8 处证据不足，1 处误报已排除。 · <a href="examples/report.md">看完整示例</a></p>
+
+<p align="center"><b>真实论文核查报告</b> · <a href="https://github.com/Jianxinnn/paper-tiger/raw/refs/heads/main/cases/gender-shades.html?download=1">Gender Shades（PMLR 2018）</a> · <a href="https://github.com/Jianxinnn/paper-tiger/raw/refs/heads/main/cases/idm-neurips2021.html?download=1">IDM（NeurIPS 2021）</a><br><sub>右键将链接另存为 .html 文件，用浏览器打开即可离线阅读。</sub></p>
 
 它也会看走眼、看漏，动手改之前先对一眼原件。
 

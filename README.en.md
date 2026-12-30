@@ -23,7 +23,7 @@
 
 ## 🐯 Before you post that preprint
 
-Getting scooped by the lab next door hurts. Publishing first and having them find the bug in the code your AI wrote? That might hurt more.
+First you worry the lab next door will scoop you. Then you publish first and they start digging through your repo. Worst of all? You had no idea your AI introduced a bug, and they’ve already sent you the line number.
 
 **Paper Tiger** is an AI skill that helps you check your paper before you submit. It starts with the questions a reviewer might ask, then digs through your code, raw data, and experiment logs for answers. Did the model ace the test because it had already seen the questions? Do the numbers in your figures and tables match the raw data?
 
@@ -32,6 +32,8 @@ The report shows you what to check first and where to find the evidence in your 
 <p align="center"><img src="assets/report.en.png" alt="Sample report: progress, counts for five verdicts, and the top issues" width="760"></p>
 
 <p align="center">Output from a synthetic paper: 3 confirmed errors, 8 with insufficient evidence, 1 false alarm cleared. · <a href="examples/report.en.md">Full sample</a></p>
+
+<p align="center"><b>Case reports in Chinese</b> · <a href="https://github.com/Jianxinnn/paper-tiger/raw/refs/heads/main/cases/gender-shades.html?download=1">Gender Shades (PMLR 2018)</a> · <a href="https://github.com/Jianxinnn/paper-tiger/raw/refs/heads/main/cases/idm-neurips2021.html?download=1">IDM (NeurIPS 2021)</a><br><sub>Right-click either link, save it as an .html file, and open it in your browser to read offline.</sub></p>
 
 It can misjudge things and miss things, so check the originals before you change anything.
 
