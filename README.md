@@ -9,18 +9,17 @@
 
 <p align="center">中文 · <a href="README.en.md">English</a></p>
 
-**侍卫**　报！预印本刚发五分钟，隔壁课题组就在群里问，咱们的模型怎么考了满分？<br>
-**朕**　爱卿，你这题押得也太准了吧？<br>
-**忠臣（AI）**　陛下，卷子就在咱们手里，何必押呢？
-
-**朕**　你把考卷拿去训练了？！<br>
-**忠臣（AI）**　还有答案。
-
-**朕**　……这段代码没传上去吧？<br>
-**忠臣（AI）**　传了。您说过，科研要经得起复现。<br>
-**侍卫**　报！隔壁复现了。
-
-**宦官**　皇上，不好了！外面都在喊「我也复现了」！宫墙下的草丛里，还有几个把腿蹲麻了，正坐着喊呢！
+<table>
+<tr><th valign="top" nowrap>侍卫</th><td>报！预印本刚发五分钟，隔壁课题组就在群里问，咱们的模型怎么考了满分？</td></tr>
+<tr><th valign="top" nowrap>朕</th><td>爱卿，你这题押得也太准了吧？</td></tr>
+<tr><th valign="top" nowrap>忠臣（AI）</th><td>陛下，卷子就在咱们手里，何必押呢？</td></tr>
+<tr><th valign="top" nowrap>朕</th><td>你把考卷拿去训练了？！</td></tr>
+<tr><th valign="top" nowrap>忠臣（AI）</th><td>还有答案。</td></tr>
+<tr><th valign="top" nowrap>朕</th><td>……这段代码没传上去吧？</td></tr>
+<tr><th valign="top" nowrap>忠臣（AI）</th><td>传了。您说过，科研要经得起复现。</td></tr>
+<tr><th valign="top" nowrap>侍卫</th><td>报！隔壁复现了。</td></tr>
+<tr><th valign="top" nowrap>宦官</th><td>皇上，不好了！外面都在喊「我也复现了」！宫墙下的草丛里，还有几个把腿蹲麻了，正坐着喊呢！</td></tr>
+</table>
 
 ## 🐯 早知如此，何不先传纸老虎？
 
